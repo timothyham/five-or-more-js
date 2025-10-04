@@ -1,0 +1,24 @@
+{
+  "name": "five-or-more",
+  "version": "48.1",
+  "description": "GNOME port of the once-popular Color Lines game - TypeScript/Web version",
+  "main": "dist/bundle.js",
+  "scripts": {
+    "build": "npm run build:tsc && npm run build:bundle",
+    "build:tsc": "tsc --noEmit",
+    "build:bundle": "esbuild src/main.ts --bundle --outfile=dist/bundle.js --sourcemap --format=esm",
+    "watch": "esbuild src/main.ts --bundle --outfile=dist/bundle.js --sourcemap --format=esm --watch",
+    "dev": "npm run watch"
+  },
+  "keywords": [
+    "game",
+    "puzzle",
+    "lines",
+    "gnome"
+  ],
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "esbuild": "^0.25.10",
+    "typescript": "^5.0.0"
+  }
+}

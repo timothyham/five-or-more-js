@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Five or More</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #333;
+        }
+
+        #status {
+            text-align: center;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+
+        .game-area {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        #game-canvas {
+            border: 2px solid #333;
+            cursor: pointer;
+            display: block;
+            max-width: 90vmin;
+            max-height: 90vmin;
+            width: 100%;
+            height: auto;
+        }
+
+        .preview-area {
+            text-align: center;
+        }
+
+        .preview-area h3 {
+            margin-top: 0;
+        }
+
+        #preview-canvas {
+            border: 1px solid #ccc;
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 5px;
+        }
+
+        .instructions {
+            background-color: #e7f3ff;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+
+        .instructions h3 {
+            margin-top: 0;
+        }
+
+        .instructions ul {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Five or More</h1>
+        </header>
+
+        <div id="status">Loading...</div>
+
+        <div class="game-area">
+            <svg id="game-canvas" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid meet"></svg>
+
+            <div class="preview-area">
+                <h3>Next Pieces</h3>
+                <svg id="preview-canvas" width="60" height="20"></svg>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="new-game-btn">New Game</button>
+
+            <div class="button-group">
+                <button data-size="1">Small</button>
+                <button data-size="2">Medium</button>
+                <button data-size="3">Large</button>
+            </div>
+
+            <div class="button-group">
+                <button data-theme="balls.svg">Balls</button>
+                <button data-theme="shapes.svg">Shapes</button>
+                <button data-theme="tango.svg">Tango</button>
+            </div>
+
+            <input type="color" id="bg-color-input" value="#7590ae" title="Background Color">
+            <button id="reset-bg-btn">Reset Color</button>
+
+            <button id="scores-btn">Scores</button>
+            <button id="help-btn">Help</button>
+            <button id="about-btn">About</button>
+        </div>
+
+        <div class="instructions">
+            <h3>How to Play</h3>
+            <ul>
+                <li>Click on a ball to select it, then click on an empty cell to move it there</li>
+                <li>Match 5 or more balls of the same color in a row (horizontally, vertically, or diagonally)</li>
+                <li>After each move, new balls appear on the board</li>
+                <li>Game ends when the board is full</li>
+                <li>Use arrow keys to move the cursor, Space/Enter to select</li>
+                <li>Keyboard shortcuts: Ctrl+N (New Game), F1 (Help), Ctrl+Q (Quit)</li>
+            </ul>
+        </div>
+    </div>
+
+    <script type="module" src="dist/bundle.js"></script>
+</body>
+</html>
